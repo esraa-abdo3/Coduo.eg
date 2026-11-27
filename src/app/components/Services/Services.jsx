@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 const services = [
   { id: "web", number: "01", title: "Web design & development", description: "CODUO partners with ambitious businesses to shape clear brands, useful platforms and digital experiences that solve real problems — and create room to grow.", tags: ["Websites", "E-commerce", "UX strategy"], image: "/web-laptop.png", side: "right" },
   { id: "branding", number: "02", title: "Branding & identity", description: "We build distinctive brand identities with thoughtful visual systems, clear direction and details that make your business memorable.", tags: ["Strategy", "Visual identity", "Guidelines"], image: "/branding.png", side: "left" },
@@ -24,7 +24,7 @@ export default function Services() {
         {services.map((s, i) => <motion.article key={s.id} id={s.id} className={`service-row ${s.side === "left" ? "image-left" : ""}`}
           initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .7, delay: i * .04 }}>
           <div className="service-copy">
-            <div className="service-heading"><span className="service-symbol">{["◉","◁","▦","◌","⌁"][i]}</span><h3>{s.title}</h3><span className="service-arrow">↗</span></div>
+            <div className="service-heading"><span className="service-symbol">{["◉","◁","▦","◌","⌁"][i]}</span><h3>{s.title}</h3><span className="service-arrow"><ArrowUpRight size={16} strokeWidth={1.5} /></span></div>
             <p>{s.description}</p>
             <div className="service-tags">{s.tags.map(t => <span key={t}>{t}</span>)}</div>
           </div>
