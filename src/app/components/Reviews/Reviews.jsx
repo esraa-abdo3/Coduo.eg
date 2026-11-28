@@ -7,22 +7,38 @@ import "./Reviews.css";
 // TODO: replace with the real reviews. Same shape: name, role, ar (Arabic quote), en (English quote).
 // avatar is optional — without it a round "COZY"-style badge is drawn from `badge`.
 const reviews = [
-  { name: "Cozy brand", role: "Client", badge: "COZY", ar: "طبعا عجبني كفايا مجهودكم وتعبكم معايا", en: "Every thing is more than perfect" },
+ 
   { name: "Heya Brand", role: "Client", badge: "Heya", ar: "", en: "Beautifully designed, well-organized, and truly professional. Everything feels smooth and thoughtfully put together. You absolutely delivered on the trust placed in you. Amazing work! ❤️" },
   { name: "Rootex brand", role: "Client", badge: "Rootex", ar: "حرفيا عملتي ويب سايت وسيلز بيدج وحقيقي أرشحها وبقوة، ولو أنت بتقرا التقييم ده دلوقتي بقولك لك هتدعيلي، ربنا يكرم وتخلص لك مشروعك على خير زي ما أنا بدعي لها، ربنا يبارك لها ويحفظها، تسلم إيديها على الشغل الجميل ده ❤️", en: "" },
+
   {
     name: "Website Visitor",
-    role: "User",
+    role: "Visitor",
     badge: "USER",
-    ar: "الموقع سهل جدا في الاستخدام وكل حاجة واضحة ومنظمة، تجربة مريحة جدا.",
-    en: "Super easy to navigate! Everything is well-organized, and the overall experience was smooth and enjoyable."
+    ar: "الويبسايت رهيب والساوند حسسني بالدفا كده 😂❤️",
+    en: "The website is amazing, and the sound gives such a warm, cozy feeling! 😂❤️"
   },
-  {
+     { name: "Cozy brand", role: "Client", badge: "COZY", ar: "طبعا عجبني كفايا مجهودكم وتعبكم معايا", en: "Every thing is more than perfect" },
+  // {
+  //   name: "Online Shopper",
+  //   role: "Customer",
+  //   badge: "USER",
+  //   ar: "طلبت بسهولة جدا، المنتجات واضحة وخطوات الأوردر بسيطة وسريعة.",
+  //   en: "Shopping was effortless! Finding products and placing my order was quick and straightforward."
+  // },
+    {
     name: "Online Shopper",
     role: "Customer",
     badge: "USER",
-    ar: "طلبت بسهولة جدا، المنتجات واضحة وخطوات الأوردر بسيطة وسريعة.",
-    en: "Shopping was effortless! Finding products and placing my order was quick and straightforward."
+    ar: "بس وعدتوا بتجربة مريحة وفيتوا بوعدكوا فعلاً 🌸💗",
+    en: "You promised a comfortable experience, and you truly delivered on that promise 🌸💗"
+  },
+    {
+    name: "Website Visitor",
+    role: "Visitor",
+    badge: "USER",
+    ar: "ماشاءالله الموقع ريحته حلوة 🥰🥰🥰🥰",
+    en: "MashaAllah, this site has such a lovely vibe! 🥰🥰🥰🥰"
   },
   {
     name: "Website User",
@@ -41,8 +57,8 @@ const reviews = [
 ];
 
 const N = reviews.length;
-const START = 2;   // which card is centred on first load (0 = first)
-const COPIES = 3;  // the list is rendered 3x and silently re-centred, so the strip never runs out
+const START = 3;   // which card is centred on first load (0 = first)
+const COPIES = 4;  // the list is rendered 3x and silently re-centred, so the strip never runs out
 const list = Array.from({ length: COPIES * N }, (_, k) => ({ r: reviews[k % N], k }));
 
 export default function Reviews() {
@@ -53,12 +69,26 @@ export default function Reviews() {
   const touched = useRef(false);
   const drag = useRef({ on: false, moved: false, x: 0, left: 0 });
 
+  // const scrollToIndex = useCallback((i, behavior = "smooth") => {
+  //   const el = strip.current;
+  //   const card = el && el.children[i];
+  //   if (!card) return;
+  //   el.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2, behavior });
+  // }, []);
   const scrollToIndex = useCallback((i, behavior = "smooth") => {
-    const el = strip.current;
-    const card = el && el.children[i];
-    if (!card) return;
-    el.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2, behavior });
-  }, []);
+  const el = strip.current;
+  const card = el?.children[i];
+
+  if (!el || !card) return;
+
+  const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+  const containerCenter = el.clientWidth / 2;
+
+  el.scrollTo({
+    left: cardCenter - containerCenter,
+    behavior,
+  });
+}, []);
 
   const nearest = useCallback(() => {
     const el = strip.current;
